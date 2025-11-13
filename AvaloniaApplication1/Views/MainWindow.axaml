@@ -1,0 +1,33 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AvaloniaApplication1.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="AvaloniaApplication1.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="AvaloniaApplication1">
+
+        <StackPanel Margin="10">
+                <TextBlock Text="Lista filmów" FontSize="20"/>
+                <ListBox Items="{Binding Films}" SelectedItem="{Binding SelectedFilm}">
+                        <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                        <StackPanel>
+                                                <TextBlock Text="{Binding PolishTitle}" FontWeight="Bold"/>
+                                                <TextBlock Text="{Binding Year}" FontSize="12"/>
+                                        </StackPanel>
+                                </DataTemplate>
+                        </ListBox.ItemTemplate>
+                </ListBox>
+
+                <StackPanel Orientation="Horizontal" Margin="0,8">
+                        <Button Content="Dodaj" Command="{Binding AddFilmCommand}" Margin="0,0,6,0"/>
+                        <Button Content="Usuń" Command="{Binding RemoveFilmCommand}" Margin="0,0,6,0"/>
+                        <Button Content="Szczegóły" Command="{Binding OpenDetailCommand}"/>
+                </StackPanel>
+        </StackPanel>
+
+
+</Window>
